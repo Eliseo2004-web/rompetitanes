@@ -10,14 +10,14 @@
 :root{color-scheme:dark;--n:#06142a;--p:#0c2a48;--y:#ffc52e;--g:#38e0a8;--m:#e8559a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--n);color:#fff;font:900 16px/1.35 Nunito,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
-#j{position:fixed;inset:0;margin:auto;overflow:hidden;background:#0a2c48}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#j{position:fixed;top:0;right:0;bottom:0;left:0;margin:auto;overflow:hidden;background:#0a2c48}
+canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
 h1,h2,b.t{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 .ic{position:absolute;top:10px;width:44px;height:44px;border-radius:14px;background:rgba(6,20,42,.78);display:grid;place-items:center;padding:0;z-index:2}
-.capa{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;padding:16px;gap:12px;overflow:auto;touch-action:pan-y}
+.capa{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;display:flex;flex-direction:column;align-items:center;padding:16px;gap:12px;overflow:auto;touch-action:pan-y}
 .gr{width:100%;min-height:60px;border-radius:20px;background:var(--y);color:#2b1250;font:400 26px "Lilita One",Nunito,sans-serif;box-shadow:0 6px 0 #a35e08}
 .gr:active{transform:translateY(4px);box-shadow:0 2px 0 #a35e08}
 .se{width:100%;min-height:48px;border-radius:16px;background:var(--p)}
@@ -32,13 +32,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <style>
 #ini{background:linear-gradient(180deg,rgba(6,20,42,0) 0 34%,rgba(6,20,42,.93) 52%);justify-content:flex-end}
-#ini h1{font-size:clamp(42px,13.500vw,54px);text-align:center;color:#fff;-webkit-text-stroke:9px #7a0f3c;paint-order:stroke fill;transform:rotate(-3deg)}
+#ini h1{font-size:clamp(42px,13.500vw,54px);text-align:center;color:#fff;text-shadow:4.5px 0px 0 #7a0f3c,4.2px 1.7px 0 #7a0f3c,3.2px 3.2px 0 #7a0f3c,1.7px 4.2px 0 #7a0f3c,0px 4.5px 0 #7a0f3c,-1.7px 4.2px 0 #7a0f3c,-3.2px 3.2px 0 #7a0f3c,-4.2px 1.7px 0 #7a0f3c,-4.5px 0px 0 #7a0f3c,-4.2px -1.7px 0 #7a0f3c,-3.2px -3.2px 0 #7a0f3c,-1.7px -4.2px 0 #7a0f3c,0px -4.5px 0 #7a0f3c,1.7px -4.2px 0 #7a0f3c,3.2px -3.2px 0 #7a0f3c,4.2px -1.7px 0 #7a0f3c;transform:rotate(-3deg)}
 #ini p{margin:0;text-align:center;font-size:16px;color:#d3e6f2}
 .mo{color:var(--y)}.ge{color:#7fffd0}.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.dos .se{min-height:48px;padding:4px}.dos i{display:block;font-style:normal;font-size:12px;line-height:1.2;color:#a8c4d8}
 </style>
 <style>
 #ini{padding:10px 14px 12px;gap:8px;background:none;justify-content:flex-start;align-items:stretch}#mba{display:flex;gap:6px;align-items:center;min-height:44px;padding-right:52px;flex:none}#mba button{display:flex;align-items:center;gap:6px;min-height:44px;border-radius:14px;background:rgba(6,20,42,.82);padding:0 12px 0 8px;font:400 18px "Lilita One",Nunito,sans-serif}#mba svg{width:22px;height:22px}#mre{font-size:12px;line-height:1.15;color:#d3e6f2;background:rgba(6,20,42,.7);border-radius:12px;padding:5px 9px}
-#ini h1{flex:none;font-size:clamp(40px,12.500vw,52px)}#esc{flex:1 1 0;min-height:96px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}#esc .fl{width:48px;height:64px;border-radius:16px;background:rgba(6,20,42,.72);display:grid;place-items:center;padding:0}#esc .fl svg{width:26px;height:26px}#mhe{align-self:stretch;grid-column:2;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;line-height:1.1}#mhe b{font:400 24px/1 "Lilita One",Nunito,sans-serif;-webkit-text-stroke:5px #1b1230;paint-order:stroke fill}#mhe span{font-size:14px;color:#ffe89a;-webkit-text-stroke:4px #1b1230;paint-order:stroke fill;margin-top:2px}#mhd{grid-column:3}
+#ini h1{flex:none;font-size:clamp(40px,12.500vw,52px)}#esc{flex:1 1 0;min-height:96px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}#esc .fl{width:48px;height:64px;border-radius:16px;background:rgba(6,20,42,.72);display:grid;place-items:center;padding:0}#esc .fl svg{width:26px;height:26px}#mhe{align-self:stretch;grid-column:2;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;line-height:1.1}#mhe b{font:400 24px/1 "Lilita One",Nunito,sans-serif;text-shadow:2.5px 0px 0 #1b1230,2.3px 1px 0 #1b1230,1.8px 1.8px 0 #1b1230,1px 2.3px 0 #1b1230,0px 2.5px 0 #1b1230,-1px 2.3px 0 #1b1230,-1.8px 1.8px 0 #1b1230,-2.3px 1px 0 #1b1230,-2.5px 0px 0 #1b1230,-2.3px -1px 0 #1b1230,-1.8px -1.8px 0 #1b1230,-1px -2.3px 0 #1b1230,0px -2.5px 0 #1b1230,1px -2.3px 0 #1b1230,1.8px -1.8px 0 #1b1230,2.3px -1px 0 #1b1230}#mhe span{font-size:14px;color:#ffe89a;text-shadow:2px 0px 0 #1b1230,1.8px 0.8px 0 #1b1230,1.4px 1.4px 0 #1b1230,0.8px 1.8px 0 #1b1230,0px 2px 0 #1b1230,-0.8px 1.8px 0 #1b1230,-1.4px 1.4px 0 #1b1230,-1.8px 0.8px 0 #1b1230,-2px 0px 0 #1b1230,-1.8px -0.8px 0 #1b1230,-1.4px -1.4px 0 #1b1230,-0.8px -1.8px 0 #1b1230,0px -2px 0 #1b1230,0.8px -1.8px 0 #1b1230,1.4px -1.4px 0 #1b1230,1.8px -0.8px 0 #1b1230;margin-top:2px}#mhd{grid-column:3}
 #mmd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:none}#mmd button{min-height:60px;border-radius:16px;background:var(--p);border:3px solid #1c4060;display:grid;justify-items:center;align-content:center;gap:1px;padding:3px 2px;font-size:14px;line-height:1.1}#mmd svg{width:25px;height:25px;color:#a8c4d8}#mmd [aria-pressed=true]{border-color:var(--y);background:#5a3a0c}#mmd [aria-pressed=true] svg{color:var(--y)}
 #ini #hed{flex:none;min-height:38px;font-size:14px;line-height:1.3;display:block}#hed i{display:block;height:8px;border-radius:5px;margin:4px 0 2px;background:linear-gradient(90deg,var(--y) var(--q),#1c3450 0)}#ini .dos{flex:none}#ini #dos .gr{min-height:56px}
 #mna{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none;margin-top:4px}#mna button{position:relative;min-height:52px;border-radius:14px;background:rgba(12,42,72,.94);display:grid;justify-items:center;align-content:center;gap:1px;padding:3px 1px;font-size:12px;line-height:1.1}#mna svg{width:23px;height:23px;color:#9fd8ff}
@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #tcj{flex:none;position:sticky;bottom:0;z-index:1}#tcv,#nv{flex:none;background:#1c5a86}#nv{position:sticky;bottom:0;box-shadow:0 12px 0 12px #081a34}
 </style>
 <style>
-#niv{background:none;padding:0;overflow:hidden;display:block;animation:none}.grande #niv{zoom:1}#nca{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none;overscroll-behavior:contain}#nca::-webkit-scrollbar{display:none}#niv #nl{position:relative;display:block;width:100%}#niv #nl button{position:absolute;transform:translate(-50%,-50%);background:none;border:0;min-height:0;padding:0;border-radius:22px;opacity:1}
+#niv{background:none;padding:0;overflow:hidden;display:block;animation:none}.grande #niv{zoom:1}#nca{position:absolute;top:0;right:0;bottom:0;left:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none;overscroll-behavior:contain}#nca::-webkit-scrollbar{display:none}#niv #nl{position:relative;display:block;width:100%}#niv #nl button{position:absolute;transform:translate(-50%,-50%);background:none;border:0;min-height:0;padding:0;border-radius:22px;opacity:1}
 #ntp{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:10px;background:linear-gradient(180deg,rgba(6,20,42,.9) 55%,rgba(6,20,42,0));padding-bottom:18px;pointer-events:none}#ntp>*{pointer-events:auto}#niv #nv{position:static;width:auto;min-height:44px;padding:0 16px;box-shadow:none}#ntp h2{font-size:26px;flex:1}#niv #nes{font:400 17px "Lilita One",Nunito,sans-serif;color:var(--y)}#nes::before{content:"★ "}
 #nir{position:absolute;right:12px;bottom:14px;min-height:46px;padding:0 16px;border-radius:15px;background:#1c5a86;border:3px solid #1b1230}
 #nfi{position:absolute;left:8px;right:8px;bottom:8px;background:var(--p);border:3px solid var(--y);border-radius:22px;padding:14px;display:grid;gap:8px;animation:sube .2s ease-out;max-height:calc(100% - 80px);overflow:auto}#nft{font-size:25px;padding-right:46px}#nfx{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:14px;background:#1c4060;font-size:22px;padding:0}#nfc{display:grid;gap:7px}#nfc p{text-align:left;font-size:15px;line-height:1.35}#nfc p b{color:#fff}#nfc .ch{font-size:14px;color:#a8c4d8}#nfc .es{font-size:28px;line-height:1}#nfc u{text-decoration:none;color:#34485e}#nfc .si{color:var(--y)}#nfc .mo2{display:flex;gap:4px;align-items:center;min-height:46px}#nfc img{width:44px;height:44px;object-fit:contain}#nfc .g{width:72px;height:72px}#nfc .ba{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--y) var(--q),#1c3450 0)}#nfj:disabled{background:#3a4a60;color:#c9deee;box-shadow:none}
@@ -169,6 +169,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </section>
 </main>
 <script>'use strict';
+// ---------- teléfonos antiguos ----------
+// Funciones que faltan en navegadores de hace unos años (iPhone anteriores a iOS 16, Android sin actualizar). Si ya existen, no se toca nada.
+if (!Object.hasOwn) Object.hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+  const m = Math.min(Math.abs(w), Math.abs(h)) / 2, l = Array.isArray(r) ? r : [r || 0], q = (i) => Math.min(m, l[i] === undefined ? l[i - 2] === undefined ? l[0] : l[i - 2] : l[i]);
+  this.moveTo(x + q(0), y); this.arcTo(x + w, y, x + w, y + h, q(1)); this.arcTo(x + w, y + h, x, y + h, q(2)); this.arcTo(x, y + h, x, y, q(3)); this.arcTo(x, y, x + w, y, q(0)); this.closePath();
+};
+</script>
+<script>'use strict';
 // ---------- idiomas ----------
 // El juego está escrito en español. Las traducciones están en web/idiomas/<idioma>.js: la frase en español es la clave.
 // tr(texto) traduce lo que se dibuja; lo escrito en la página se traduce solo al aparecer. Lo que no está en la lista (nombres) se deja igual.
@@ -187,7 +196,7 @@ function idFrase(s) { // una frase entera, o null si no se conoce
 const idTrozo = (p) => idFrase(p) || (p.includes(': ') ? idTrozo(p.slice(0, p.indexOf(': ') + 1)) + ' ' + idTrozo(p.slice(p.indexOf(': ') + 2)) : idFalta(p)), idFalta = (p) => { if (idNo.size < 400 && /[a-záéíóúñ]/i.test(p)) idNo.add(p); return p; };
 function tr(s) {
   if (!idD || typeof s !== 'string' || !/[a-záéíóúñ]/i.test(s)) return s; let r = idM.get(s); if (r !== undefined) return r; const q = s.trim(), a = s.slice(0, s.indexOf(q)), z = s.slice(a.length + q.length);
-  r = idFrase(q); if (r === null) r = q.split(/( {1,2}· {1,2}|(?<=[.!?…★☆])\s+)/).map((p, i) => i % 2 || !p ? p : p.startsWith('· ') ? '· ' + (idFrase(p.slice(2)) || p.slice(2)) : idTrozo(p)).join('');
+  r = idFrase(q); if (r === null) r = q.replace(/ {1,2}· {1,2}/g, '\u0001$&\u0001').replace(/([.!?…★☆])(\s+)/g, '$1\u0001$2\u0001').split('\u0001').map((p, i) => i % 2 || !p ? p : p.startsWith('· ') ? '· ' + (idFrase(p.slice(2)) || p.slice(2)) : idTrozo(p)).join('');
   r = a + r + z; if (idM.size > 1500) idM.clear(); idM.set(s, r); return r;
 }
 // Texto de la página: se guarda el original para poder cambiar de idioma en cualquier momento.
