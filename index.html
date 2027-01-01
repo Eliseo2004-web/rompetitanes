@@ -193,6 +193,7 @@ function idElige(k) {
 }
 function idFrase(s) { // una frase entera, o null si no se conoce
   const d = idD[s]; if (d !== undefined) return d; for (const p of idP) { const m = p.r.exec(s); if (m) { let i = 1; return idD[p.q].replace(/\{\}|#/g, () => { const z = m[i++]; return idFrase(z) || (z.includes(' · ') ? tr(z) : z.length > 16 ? idFalta(z) : z); }); } }
+  if (s[0] === '«' && s.endsWith('»') && s.length > 2) { const t = idFrase(s.slice(1, -1)); if (t) return '«' + t + '»'; } // frases de los personajes, que ya llevan su punto
   const m = /^(«?)(.+?)([.:»]+| \d+)$/.exec(s); if (m && (m[1] || m[3])) { const t = idFrase(m[2]); if (t) return m[1] + t + m[3]; } // la misma frase con punto, comillas o número al final
   const c = s[0].toUpperCase() + s.slice(1); if (c !== s && idD[c] !== undefined) return idD[c].toLowerCase(); return null;
 }
@@ -1442,7 +1443,9 @@ IDIOMAS.en = {
   "Sales más rápido, recuperas impulso y tu golpe siguiente hace más daño": "You go faster, recover launches and your next hit deals more damage",
   "Seguidos dan premios": "In a row they give rewards",
   "La historia continúa": "The story continues",
-  "Pero el Rey no estaba solo…": "But the King was not alone…"
+  "Pero el Rey no estaba solo…": "But the King was not alone…",
+  "Dominado": "Mastered",
+  "Por liberar": "To be freed"
 };
 </script>
 <script>'use strict';
@@ -2676,7 +2679,9 @@ IDIOMAS.pt = {
   "Sales más rápido, recuperas impulso y tu golpe siguiente hace más daño": "Você sai mais rápido, recupera impulso e seu próximo golpe causa mais dano",
   "Seguidos dan premios": "Seguidos dão prêmios",
   "La historia continúa": "A história continua",
-  "Pero el Rey no estaba solo…": "Mas o Rei não estava sozinho…"
+  "Pero el Rey no estaba solo…": "Mas o Rei não estava sozinho…",
+  "Dominado": "Dominado",
+  "Por liberar": "Por libertar"
 };
 </script>
 <script>'use strict';
@@ -2787,6 +2792,10 @@ function conCara(k, b, ex) {
   const base = k + (b ? '_b' : '_a'); if (!ex || !OJOS[k] || !IMG[base] || !IMG[base].ok) return base; const n = k + '_' + ex + (b ? '_b' : '_a'); if (IMG[n]) return n;
   const c = document.createElement('canvas'); c.width = c.height = 220; const x = c.getContext('2d'); x.drawImage(IMG[base].i, 0, 0, 220, 220); x.translate(110, 110); x.scale(2.2, 2.2); x.lineCap = x.lineJoin = 'round';
   const [xs, y, rx, ry, pa, li, liso] = OJOS[k], l = li || BORDE;
+  if (ex === 'fuerza') { // esfuerzo: párpados caídos hacia la nariz y cejas apretadas; se siguen viendo las pupilas
+    for (const cx of xs) { const s = cx < 0 ? 1 : -1, a = y - ry * 0.8, d = y - ry * 0.38, e = rx + 1.6; x.save(); x.beginPath(); x.ellipse(cx, y, rx + 0.4, ry + 0.4, 0, 0, TAU); x.clip(); x.beginPath(); x.moveTo(cx - s * e, a); x.lineTo(cx + s * e, d); x.lineTo(cx + s * e, y - ry * 2); x.lineTo(cx - s * e, y - ry * 2); x.closePath(); x.fillStyle = pa; x.fill(); x.restore(); x.strokeStyle = l; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - s * e, a - 1); x.lineTo(cx + s * e, d - 1); x.stroke(); }
+    IMG[n] = { i: c, ok: true, bl: IMG[base].bl }; return n;
+  }
   for (const cx of xs) {
     x.beginPath(); x.ellipse(cx, y, rx, ry, 0, 0, TAU); x.fillStyle = pa; x.fill(); if (!liso) { x.strokeStyle = BORDE; x.lineWidth = 2; x.stroke(); }
     x.strokeStyle = l; x.lineWidth = 2.4; x.beginPath(); const s = cx < 0 ? 1 : -1, w = rx * 0.6;
@@ -2822,8 +2831,8 @@ function sprite(k, b, ex, w, ev) {
   x.globalCompositeOperation = 'destination-over'; { const t = document.createElement('canvas'); t.width = t.height = 220; const y = t.getContext('2d'); y.translate(110, 110); y.scale(2.2, 2.2); y.lineJoin = y.lineCap = 'round'; y.strokeStyle = BORDE; y.lineWidth = 2.2; trajeAtras(y, ev); x.drawImage(t, 0, 0); }
   x.globalCompositeOperation = 'source-over'; pon(() => trajeDelante(x, ev, b)); if (TRJ.size > 70) TRJ.clear(); const r = { i: c, ok: true }; TRJ.set(id, r); return r;
 }
-// Cara del momento: dolor, alegría o parpadeo. Cada personaje parpadea a su ritmo.
-const FASE = {}; const caraDe = (o, k) => { if (o.dol > 0) return 'dolor'; if (o.fel > 0) return 'feliz'; const f = FASE[k] || (FASE[k] = 2.6 + (k.charCodeAt(0) * 7 + k.length * 13) % 17 / 10); return T % f < 0.13 ? 'cierra' : ''; };
+// Cara del momento: dolor, alegría, esfuerzo (al apuntar y al salir lanzado) o parpadeo. Cada personaje parpadea a su ritmo.
+const FASE = {}; const caraDe = (o, k, das) => { if (o.dol > 0) return 'dolor'; if (o.fel > 0) return 'feliz'; if (das || o.yo && N && N.ap && hyp(N.ap.dx, N.ap.dy) > 12) return 'fuerza'; const f = FASE[k] || (FASE[k] = 2.6 + (k.charCodeAt(0) * 7 + k.length * 13) % 17 / 10); return T % f < 0.13 ? 'cierra' : ''; };
 const alegra = (s) => { if (N && N.p) N.p.fel = Math.max(N.p.fel || 0, s); };
 // Tiempos de las caras y de la transformación; también los de los amigos, mirando cómo cambian sus vidas.
 function perPaso(dt) {
@@ -3052,7 +3061,9 @@ function avPunto(L, sig, ve) {
   if (ab) { const y = n.y + (t ? 47 : 36); for (const i of [0, 2, 1]) avEstrella(n.x + (i - 1) * 17, y + (i === 1 ? 3 : 0), 9, i < e); } else { X.save(); X.translate(n.x - 11, n.y + (t ? 34 : 24)); X.scale(0.9, 0.9); X.lineWidth = 5; X.strokeStyle = BORDE; X.stroke(CAN); X.lineWidth = 2.4; X.strokeStyle = '#ffd23c'; X.stroke(CAN); X.restore(); }
 }
 const avSuma = (w) => [1, 2, 3, 4].reduce((s, c) => s + nivEst(w * 4 + c), 0);
-function avCartel(w, ve) { const p = avLetrero(w), t = TEMAS[NIVMAPA[w]]; if (!ve(p.y, 50)) return; X.strokeStyle = BORDE; X.lineWidth = 3; for (const s of [-1, 1]) { X.fillStyle = '#8a5428'; X.beginPath(); X.rect(p.x + s * 62 - 4, p.y, 8, 32); X.fill(); X.stroke(); } X.fillStyle = '#b87a3e'; X.beginPath(); X.roundRect(p.x - 90, p.y - 25, 180, 48, 9); X.fill(); X.stroke(); X.fillStyle = '#d8964e'; X.beginPath(); X.roundRect(p.x - 85, p.y - 21, 170, 18, 6); X.fill(); letra(t.n, p.x, p.y - 8, 18, '#fff'); avEstrella(p.x - 24, p.y + 12, 7, 1); letra(avSuma(w) + ' de 12', p.x + 9, p.y + 13, 14, '#ffe89a'); circ(p.x - 88, p.y - 6, 19, BORDE); circ(p.x - 88, p.y - 6, 16, libreM(w) ? '#fff6d8' : '#3a1a5a'); hiFrag(X, p.x - 88, p.y - 6, 22, w, libreM(w)); letra(libreM(w) ? 'Liberado' : 'Corrompido', p.x, p.y + 37, 13, libreM(w) ? '#8ff05a' : '#e0a8ff'); }
+// Estado de cada mundo: bloqueado, por liberar, liberado (titán vencido) o dominado (las 12 estrellas).
+const avEstado = (w) => avSuma(w) > 11 ? ['Dominado', '#ffd23c'] : libreM(w) ? ['Liberado', '#8ff05a'] : nivAbierto(w * 4 + 1) ? ['Por liberar', '#e0a8ff'] : ['Bloqueado', '#c4d0dc'];
+function avCartel(w, ve) { const p = avLetrero(w), t = TEMAS[NIVMAPA[w]]; if (!ve(p.y, 50)) return; X.strokeStyle = BORDE; X.lineWidth = 3; for (const s of [-1, 1]) { X.fillStyle = '#8a5428'; X.beginPath(); X.rect(p.x + s * 62 - 4, p.y, 8, 32); X.fill(); X.stroke(); } X.fillStyle = '#b87a3e'; X.beginPath(); X.roundRect(p.x - 90, p.y - 25, 180, 48, 9); X.fill(); X.stroke(); X.fillStyle = '#d8964e'; X.beginPath(); X.roundRect(p.x - 85, p.y - 21, 170, 18, 6); X.fill(); letra(t.n, p.x, p.y - 8, 18, '#fff'); avEstrella(p.x - 24, p.y + 12, 7, 1); letra(avSuma(w) + ' de 12', p.x + 9, p.y + 13, 14, '#ffe89a'); circ(p.x - 88, p.y - 6, 19, BORDE); circ(p.x - 88, p.y - 6, 16, libreM(w) ? '#fff6d8' : '#3a1a5a'); hiFrag(X, p.x - 88, p.y - 6, 22, w, libreM(w)); const [et, co] = avEstado(w); letra(et, p.x, p.y + 37, 13, co); if (et === 'Dominado') { X.fillStyle = '#ffd23c'; X.strokeStyle = BORDE; X.lineWidth = 3; X.lineJoin = 'round'; X.beginPath(); for (const [a, b] of [[-17, 0], [-21, -17], [-9, -9], [0, -22], [9, -9], [21, -17], [17, 0]]) X.lineTo(p.x + a, p.y - 24 + b); X.closePath(); X.stroke(); X.fill(); } if (et === 'Bloqueado') { X.save(); X.translate(p.x + 72, p.y - 20); X.scale(0.9, 0.9); X.lineWidth = 5; X.strokeStyle = BORDE; X.stroke(CAN); X.lineWidth = 2.4; X.strokeStyle = '#ffd23c'; X.stroke(CAN); X.restore(); } }
 // ---------- cofre de cada mundo: se abre una sola vez con 9 estrellas ----------
 const AVMIN = 9, avPremio = (w) => ({ oro: 200 + w * 100, gem: w < 5 ? 1 : 2 }), avAbierto = (w) => !!(G.cof && G.cof[w]), avListo = (w) => !avAbierto(w) && avSuma(w) >= AVMIN;
 function avCaja(w, ve) { const p = avCofre(w); if (!ve(p.y, 50)) return; const li = avListo(w), ab = avAbierto(w), s = li && !quieto.matches ? 1 + Math.abs(Math.sin(T * 4)) * 0.09 : 0.92; if (li) { X.globalAlpha = 0.35 + Math.sin(T * 5) * 0.12; circ(p.x, p.y, 40, '#ffe45a'); X.globalAlpha = 1; } X.fillStyle = 'rgba(0,10,24,.3)'; X.beginPath(); X.ellipse(p.x, p.y + 21, 32, 7, 0, 0, TAU); X.fill(); if (ab) X.globalAlpha = 0.5; sp('cofre', p.x, p.y, 0, s); X.globalAlpha = 1; letra(ab ? 'Abierto' : li ? '¡Ábrelo!' : avSuma(w) + ' de ' + AVMIN, p.x, p.y + 34, 15, ab ? '#c4d0dc' : li ? '#8ff05a' : '#ffe89a'); if (!ab && !li) avEstrella(p.x + 31, p.y + 33, 6, 1); }
@@ -5634,7 +5645,7 @@ const CARAS = {}; function cara(k, w) { const id = k + (w || ''); if (CARAS[id])
 function aplasta(x, y, q, fn) { if (Math.abs(q) < 0.01) { fn(); return; } X.save(); X.translate(x, y); X.scale(1 + q, 1 - q * 0.8); X.translate(-x, -y); fn(); X.restore(); }
 function carga(x, y, q, c, r) { for (let i = 0; i < 7; i++) { const g = i * TAU / 7 + T * 3, d = r * (1.15 - q * 0.9) + 8; circ(x + Math.cos(g) * d, y + Math.sin(g) * d, 3 + q * 4, c); } aro(x, y, r * (1.2 - q * 0.8), c, 2 + q * 4); }
 function heroe(o, k, das, ang, inc, w) { // sirve para mí y para mis amigos
-  const s = o.gig ? 1.95 : 1, wd = 84 * s, ve = hyp(o.vx || 0, o.vy || 0), sq = o.sq || 0, ex = caraDe(o, k), tq = o.tra > 0 ? o.tra / 0.9 : 0; if (das && !quieto.matches) { const b = sprite(k, 1, '', w, o.ev); if (b.ok) for (let i = 0; i < 3 && o.ras.length > 3; i++) { const r = o.ras[Math.floor((i + 0.3) * o.ras.length / 3)]; X.save(); X.globalAlpha = 0.1 + i * 0.1; X.translate(r.x, r.y); X.rotate(ang + Math.PI / 2); X.drawImage(b.i, -wd * 0.45, -wd * 0.4, wd * 0.9, wd * 0.9); X.restore(); } } for (const r of o.ras) { X.globalAlpha = Math.max(0, r.t * 2.6); circ(r.x, r.y, 17 * s * r.t / 0.26, o.fur && !w ? '#ff7a2e' : o.yo && nivEst(REY) ? 'hsl(' + ((T * 260 + r.t * 900) % 360 | 0) + ',95%,62%)' : colSkin(w, k)); } X.globalAlpha = 1;
+  const s = o.gig ? 1.95 : 1, wd = 84 * s, ve = hyp(o.vx || 0, o.vy || 0), sq = o.sq || 0, ex = caraDe(o, k, das), tq = o.tra > 0 ? o.tra / 0.9 : 0; if (das && !quieto.matches) { const b = sprite(k, 1, '', w, o.ev); if (b.ok) for (let i = 0; i < 3 && o.ras.length > 3; i++) { const r = o.ras[Math.floor((i + 0.3) * o.ras.length / 3)]; X.save(); X.globalAlpha = 0.1 + i * 0.1; X.translate(r.x, r.y); X.rotate(ang + Math.PI / 2); X.drawImage(b.i, -wd * 0.45, -wd * 0.4, wd * 0.9, wd * 0.9); X.restore(); } } for (const r of o.ras) { X.globalAlpha = Math.max(0, r.t * 2.6); circ(r.x, r.y, 17 * s * r.t / 0.26, o.fur && !w ? '#ff7a2e' : o.yo && nivEst(REY) ? 'hsl(' + ((T * 260 + r.t * 900) % 360 | 0) + ',95%,62%)' : colSkin(w, k)); } X.globalAlpha = 1;
   X.fillStyle = 'rgba(0,10,24,.4)'; X.beginPath(); X.ellipse(o.x, o.y + 21 * s, 16 * s, 5 * s, 0, 0, TAU); X.fill(); evoPinta(o.x, o.y, o.ev, s);
   if (das) { X.save(); X.translate(o.x, o.y); X.rotate(ang + Math.PI / 2); { const e = cl((ve - 330) / 2600, 0, 0.28); X.scale((0.95 - e * 0.6) * (1 + sq * 0.3), (1.06 + e) * (1 - sq * 0.3)); } const b = sprite(k, 1, ex, w, o.ev); if (o.yo) snDetras(b, -wd / 2, -wd * 0.42, wd, '#fff'); if (b.ok) X.drawImage(b.i, -wd / 2, -wd * 0.42, wd, wd); destello(k, 1, tq, wd, -wd * 0.42); X.restore(); aro(o.x, o.y, 25 * s, o.fur ? '#ff9a3c' : 'rgba(255,255,255,.75)', 3); } else { const an = cl((ve - 25) / 120, 0, 1), fe = o.fel > 1 && an < 0.3 || tq > 0, b = sprite(k, fe ? 1 : 0, ex, w, o.ev); if (b.ok) { X.save(); const bri = fe && !quieto.matches ? Math.abs(Math.sin(T * 8)) * 15 : 0, sa = an * Math.abs(Math.sin(T * 12 + o.x * 0.01)) * 7, re = Math.sin(T * 3.4) * 0.028 * (1 - an) - sq * 0.24; X.translate(o.x + (o.dol > 0 && !quieto.matches ? Math.sin(T * 60) * 3 * o.dol : 0), o.y + 21 * s - sa - bri); if (tq > 0 && !quieto.matches) X.scale(Math.cos(tq * TAU * 2), 1 + Math.sin(tq * Math.PI) * 0.3); X.rotate((inc || 0) + cl((o.vx || 0) * 0.0009, -0.22, 0.22) + an * Math.sin(T * 12) * 0.07); X.scale(1 - re, 1 + re + sa * 0.008); X.translate(0, -27 * s); if (o.yo) snDetras(b, -wd / 2, -wd / 2, wd, '#fff'); X.drawImage(b.i, -wd / 2, -wd / 2, wd, wd); destello(k, fe ? 1 : 0, tq, wd, -wd / 2); X.restore(); } }
   evoCorona(o.x, o.y, o.ev, s); if (o.esc) { X.globalAlpha = 0.28; circ(o.x, o.y, 34, '#7fe4ff'); X.globalAlpha = 1; aro(o.x, o.y, 34 + Math.sin(T * 6), '#bff4ff', 3); }
